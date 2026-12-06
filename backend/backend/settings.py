@@ -123,7 +123,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 
@@ -150,7 +150,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 REACT_BUILD_DIR = BASE_DIR.parent / "my-react-app" / "dist"
 
 # React static files
-STATICFILES_DIRS = [ REACT_BUILD_DIR / 'dist' / 'assets']
+STATICFILES_DIRS = [ REACT_BUILD_DIR / 'assets']
 
 # Static files collection
 STATIC_ROOT = BASE_DIR / "staticfiles"
