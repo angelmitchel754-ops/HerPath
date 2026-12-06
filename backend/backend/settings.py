@@ -150,9 +150,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 REACT_BUILD_DIR = BASE_DIR.parent / "my-react-app" / "dist"
 
 # React static files
-STATICFILES_DIRS = [ 
-    REACT_BUILD_DIR, 
-]
+STATICFILES_DIRS = [ REACT_BUILD_DIR / 'dist' / 'assets']
 
 # Static files collection
 STATIC_ROOT = BASE_DIR / "staticfiles"
