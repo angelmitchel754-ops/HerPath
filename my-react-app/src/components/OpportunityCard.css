@@ -1,0 +1,86 @@
+.opportunity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid #e6e3f2;
+  border-radius: 14px;
+  background: #fff;
+  color: #263238;
+  box-shadow: 0 4px 16px rgba(38, 50, 56, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.opportunity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(38, 50, 56, 0.08);
+}
+
+.opportunity-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.opportunity-card-type {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eeeaff;
+  color: #4b35c5;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.opportunity-card-location {
+  color: #687078;
+  font-size: 0.9rem;
+}
+
+.opportunity-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.opportunity-card-organization {
+  margin: -6px 0 0;
+  color: #687078;
+  font-weight: 600;
+}
+
+.opportunity-card-description {
+  margin: 0;
+  color: #5f6870;
+  line-height: 1.7;
+}
+
+.opportunity-card-button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #6b4eff;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.opportunity-card-button:hover {
+  background: #563ce0;
+}
+
+.opportunity-card-button:focus-visible {
+  outline: 3px solid #bcb0ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .opportunity-card {
+    padding: 20px;
+  }
+}

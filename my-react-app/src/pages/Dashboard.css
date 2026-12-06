@@ -1,0 +1,81 @@
+.dashboard-page {
+  min-height: 70vh;
+  color: #26332e;
+}
+
+.dashboard-welcome {
+  padding: 64px 8%;
+  background: #f1f7f2;
+}
+
+.dashboard-welcome h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.dashboard-welcome > p:last-child {
+  max-width: 650px;
+  color: #65716a;
+  line-height: 1.7;
+}
+
+.dashboard-content {
+  padding: 48px 8%;
+}
+
+.dashboard-content > h2 {
+  margin-bottom: 24px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dashboard-card,
+.dashboard-note {
+  padding: 26px;
+  border: 1px solid #e1e9e3;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(31, 61, 43, 0.06);
+}
+
+.dashboard-card h3 {
+  margin-top: 0;
+}
+
+.dashboard-card p,
+.dashboard-note p {
+  color: #65716a;
+  line-height: 1.7;
+}
+
+.dashboard-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #387653;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-card a:hover {
+  text-decoration: underline;
+}
+
+.dashboard-note {
+  margin-top: 28px;
+  background: #f8fbf8;
+}
+
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome,
+  .dashboard-content {
+    padding: 40px 6%;
+  }
+}

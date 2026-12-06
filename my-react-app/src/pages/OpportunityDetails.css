@@ -1,0 +1,140 @@
+.opportunity-details-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  color: #263238;
+}
+
+.opportunity-details-header {
+  margin-bottom: 36px;
+  padding: 32px;
+  border: 1px solid #e6e3f2;
+  border-radius: 16px;
+  background: #f8f7ff;
+}
+
+.opportunity-eyebrow {
+  margin-bottom: 12px;
+  color: #6b4eff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.opportunity-details-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.opportunity-organization {
+  margin: 0;
+  color: #687078;
+  font-weight: 600;
+}
+
+.opportunity-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.opportunity-tags span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eeeaff;
+  color: #4b35c5;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.opportunity-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 28px;
+}
+
+.opportunity-details-content {
+  display: grid;
+  gap: 24px;
+}
+
+.opportunity-details-content article,
+.opportunity-details-sidebar {
+  padding: 26px;
+  border: 1px solid #e6e3f2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.opportunity-details-content h2,
+.opportunity-details-sidebar h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+}
+
+.opportunity-details-content p,
+.opportunity-details-content li,
+.opportunity-details-sidebar p {
+  color: #5f6870;
+  line-height: 1.8;
+}
+
+.opportunity-details-content ul {
+  padding-left: 22px;
+}
+
+.opportunity-details-sidebar p {
+  margin: 12px 0;
+}
+
+.opportunity-apply-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #6b4eff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.opportunity-apply-button:hover {
+  background: #563ce0;
+}
+
+.opportunity-apply-button:focus-visible {
+  outline: 3px solid #bcb0ff;
+  outline-offset: 3px;
+}
+
+.opportunity-details-sidebar .opportunity-note {
+  margin-top: 18px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 800px) {
+  .opportunity-details-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .opportunity-details-page {
+    padding: 40px 16px;
+  }
+
+  .opportunity-details-header {
+    padding: 24px 20px;
+  }
+
+  .opportunity-details-content article,
+  .opportunity-details-sidebar {
+    padding: 20px;
+  }
+}

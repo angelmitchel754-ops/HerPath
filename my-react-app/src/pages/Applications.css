@@ -1,0 +1,172 @@
+.applications-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 20px 60px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.applications-header h1 {
+  font-size: 32px;
+  margin: 8px 0;
+  color: #2d0a31;
+}
+
+.applications-eyebrow {
+  color: #e91e63;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.applications-header p {
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.applications-count {
+  color: #888;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.applications-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.applications-search {
+  padding: 12px 16px;
+  border: 1px solid #e5d3e5;
+  border-radius: 999px;
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.applications-search:focus {
+  border-color: #e91e63;
+}
+
+.applications-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #fff;
+  border: 1px solid #e9c5e3;
+  color: #7b2d8b;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter-btn.active {
+  background: #7b2d8b;
+  color: #fff;
+  border-color: #7b2d8b;
+}
+
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.application-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.application-card h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #2d0a31;
+}
+
+.application-organization {
+  color: #555;
+  font-size: 14px;
+  margin: 0;
+}
+
+.application-date {
+  color: #888;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.application-reason {
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.application-status {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.application-status.pending,
+.application-status.submitted {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.application-status.under-review {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.application-status.interview {
+  background: #f3e5f5;
+  color: #7b2d8b;
+}
+
+.application-status.accepted {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.application-status.rejected {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.no-applications {
+  text-align: center;
+  padding: 40px;
+  background: #fdf2f8;
+  border-radius: 16px;
+}
+
+.browse-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #e91e63;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}

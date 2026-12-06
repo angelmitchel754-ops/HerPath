@@ -1,0 +1,79 @@
+.terms-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.terms-header {
+  margin-bottom: 36px;
+}
+
+.terms-eyebrow {
+  color: #8a4fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.terms-header h1 {
+  margin: 12px 0;
+  color: #29243a;
+  font-size: 2.3rem;
+}
+
+.terms-header > p:not(.terms-eyebrow) {
+  color: #6f6b7a;
+  line-height: 1.7;
+}
+
+.terms-draft-label {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fff2d8;
+  color: #805b14;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.terms-content {
+  display: grid;
+  gap: 24px;
+}
+
+.terms-content article {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #eee9f5;
+}
+
+.terms-content h2 {
+  margin: 0 0 10px;
+  color: #29243a;
+  font-size: 1.15rem;
+}
+
+.terms-content p {
+  margin: 0;
+  color: #6f6b7a;
+  line-height: 1.8;
+}
+
+.terms-notice {
+  margin-top: 32px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f5efff;
+  color: #5d477d;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .terms-page {
+    padding: 32px 18px;
+  }
+
+  .terms-header h1 {
+    font-size: 1.9rem;
+  }
+}

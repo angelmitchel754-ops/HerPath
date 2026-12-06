@@ -1,0 +1,142 @@
+.settings-page {
+  min-height: 70vh;
+  color: #26332e;
+}
+
+.settings-header {
+  padding: 56px 8%;
+  background: #f1f7f2;
+}
+
+.settings-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.settings-header > p:last-child {
+  color: #65716a;
+  line-height: 1.6;
+}
+
+.settings-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 48px 8%;
+}
+
+.settings-card {
+  padding: 28px;
+  border: 1px solid #e1e9e3;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(31, 61, 43, 0.06);
+}
+
+.settings-card h2 {
+  margin-top: 0;
+}
+
+.settings-card p,
+.settings-toggle small {
+  color: #65716a;
+  line-height: 1.6;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.settings-toggle span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #387653;
+}
+
+.settings-card button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #387653;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-card button:hover {
+  background: #2c6042;
+}
+
+.settings-card a {
+  color: #387653;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.settings-card a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 750px) {
+  .settings-content {
+    grid-template-columns: 1fr;
+    padding: 36px 6%;
+  }
+
+  .settings-header {
+    padding: 44px 6%;
+  }
+}
+
+.settings-card label:not(.settings-toggle) {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.settings-card input:not([type="checkbox"]),
+.settings-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.settings-card textarea {
+  resize: vertical;
+}
+
+.settings-card input:focus,
+.settings-card textarea:focus {
+  outline: 2px solid #4c947b;
+  border-color: #4c947b;
+}
+
+.settings-error {
+  color: #b42318;
+  margin-top: 12px;
+}
+
+.settings-success {
+  color: #18794e;
+  margin-top: 12px;
+}
+
+.settings-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,249 @@
+/* Main Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Navbar Logo */
+.navbar-logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: #7c3aed;
+  text-decoration: none;
+}
+
+/* Navbar Links */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: #7c3aed;
+}
+
+/* Navbar Actions */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Login Button */
+.login-btn {
+  text-decoration: none;
+  color: #7c3aed;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-btn:hover {
+  color: #6d28d9;
+}
+
+/* Signup Button */
+.signup-btn {
+  background-color: #7c3aed;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.signup-btn:hover {
+  background-color: #6d28d9;
+}
+
+/* Responsive Navbar */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 16px 4%;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+
+  .navbar-links a {
+    font-size: 14px;
+  }
+
+  .navbar-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 4%;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .navbar-actions {
+    justify-content: center;
+  }
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 14px max(24px, calc((100% - 1280px) / 2));
+  border-bottom: 1px solid #e9e3ed;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.navbar-logo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: #4c2b69;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  text-decoration: none;
+}
+
+.navbar-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.navbar-links {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.navbar-links a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #62596b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a[aria-current="page"] {
+  background: #f2ebf7;
+  color: #4c2b69;
+}
+
+.navbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.login-btn {
+  color: #51465d;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.signup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid #69418a;
+  border-radius: 9px;
+  background: #69418a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.signup-btn:hover {
+  transform: translateY(-1px);
+  background: #4c2b69;
+}
+
+@media (max-width: 1200px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 18px;
+    padding: 12px 24px;
+  }
+
+  .navbar-links {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 4px 0;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    padding: 10px 16px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .signup-btn {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .login-btn {
+    font-size: 12px;
+  }
+
+  .navbar-links a {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}

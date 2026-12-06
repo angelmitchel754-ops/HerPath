@@ -1,0 +1,113 @@
+.request-mentorship-page {
+  min-height: 100vh;
+  padding: 100px 20px 60px;
+  background: #f5f7fb;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: Arial, sans-serif;
+}
+
+.request-mentorship-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.request-mentorship-label {
+  color: #6c63ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.request-mentorship-card h1 {
+  color: #20243a;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.request-mentorship-card > p:not(.request-mentorship-label) {
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.request-mentorship-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.request-mentorship-card label {
+  color: #30364d;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.request-mentorship-card input,
+.request-mentorship-card textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dfe3ec;
+  border-radius: 10px;
+  background: #fafbff;
+  color: #20243a;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.request-mentorship-card input:focus,
+.request-mentorship-card textarea:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+}
+
+.request-mentorship-card textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.request-mentorship-card button {
+  margin-top: 20px;
+  padding: 15px 20px;
+  background: #6c63ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.request-mentorship-card button:hover {
+  background: #554be8;
+  transform: translateY(-2px);
+}
+
+.request-mentorship-card button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .request-mentorship-page {
+    padding: 80px 15px 40px;
+  }
+
+  .request-mentorship-card {
+    padding: 25px 20px;
+  }
+
+  .request-mentorship-card h1 {
+    font-size: 26px;
+  }
+}

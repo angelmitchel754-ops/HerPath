@@ -1,0 +1,110 @@
+.help-faq-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.help-faq-header {
+  margin-bottom: 36px;
+}
+
+.help-faq-eyebrow {
+  color: #8a4fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.help-faq-header h1 {
+  max-width: 700px;
+  margin: 12px 0;
+  color: #29243a;
+  font-size: 2.3rem;
+  line-height: 1.2;
+}
+
+.help-faq-header > p:last-child {
+  color: #6f6b7a;
+  line-height: 1.6;
+}
+
+.help-faq-list {
+  display: grid;
+  gap: 14px;
+}
+
+.help-faq-item {
+  padding: 20px 24px;
+  border: 1px solid #eee9f5;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.help-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #29243a;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.help-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-faq-item summary::after {
+  content: "+";
+  color: #7040b8;
+  font-size: 1.4rem;
+}
+
+.help-faq-item[open] summary::after {
+  content: "−";
+}
+
+.help-faq-item p {
+  margin: 16px 0 0;
+  color: #6f6b7a;
+  line-height: 1.7;
+}
+
+.help-faq-contact {
+  margin-top: 36px;
+  padding: 28px;
+  border-radius: 14px;
+  background: #f5efff;
+}
+
+.help-faq-contact h2 {
+  margin-top: 0;
+  color: #29243a;
+}
+
+.help-faq-contact p {
+  color: #6f6b7a;
+}
+
+.help-faq-contact a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #7040b8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.help-faq-contact a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .help-faq-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .help-faq-item {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,274 @@
+.mentor-dashboard {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f8f6fa;
+  color: #30253a;
+}
+
+.mentor-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.mentor-eyebrow {
+  color: #963c83;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.mentor-dashboard-header h1 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.mentor-dashboard-header p {
+  color: #777;
+}
+
+.mentor-logout-btn {
+  background: #963c83;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mentor-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+}
+
+.mentor-avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #f0d9eb;
+  color: #963c83;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.mentor-profile-info h2 {
+  margin: 0 0 7px;
+}
+
+.mentor-profile-info p {
+  color: #777;
+  margin: 5px 0;
+}
+
+.mentor-profile-info span {
+  color: #963c83;
+  font-weight: 600;
+}
+
+.mentor-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.mentor-stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.mentor-stat-card h3 {
+  font-size: 15px;
+  color: #777;
+  margin-top: 0;
+}
+
+.mentor-stat-card p {
+  font-size: 30px;
+  font-weight: bold;
+  color: #963c83;
+  margin-bottom: 0;
+}
+
+.mentor-information,
+.mentor-requests-section {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.mentor-information h2,
+.mentor-requests-section h2 {
+  margin-top: 0;
+}
+
+.mentor-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.mentor-information-grid strong,
+.mentor-bio strong {
+  color: #963c83;
+}
+
+.mentor-information-grid p,
+.mentor-bio p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.mentor-bio {
+  margin-top: 25px;
+}
+
+.mentor-section-heading p {
+  color: #777;
+}
+
+.mentor-requests-list {
+  display: grid;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.mentor-request-card {
+  border: 1px solid #eee5ef;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.mentor-request-details h3 {
+  margin-top: 0;
+  color: #49304a;
+}
+
+.mentor-request-details p {
+  color: #777;
+  line-height: 1.5;
+}
+
+.mentor-request-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #fff0d9;
+  color: #956300;
+  white-space: nowrap;
+}
+
+.mentor-request-status.accepted {
+  background: #e2f5e9;
+  color: #287647;
+}
+
+.mentor-request-status.rejected {
+  background: #fde6e6;
+  color: #b33434;
+}
+
+.mentor-empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+}
+
+.mentor-loading,
+.mentor-error {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.mentor-error button {
+  padding: 10px 20px;
+  background: #963c83;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .mentor-dashboard {
+    padding: 25px 5%;
+  }
+
+  .mentor-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mentor-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mentor-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mentor-request-card {
+    flex-direction: column;
+  }
+}
+
+.mentor-request-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mentor-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.mentor-action-buttons button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mentor-accept-btn {
+  background: #278653;
+  color: white;
+}
+
+.mentor-reject-btn {
+  background: #c74757;
+  color: white;
+}
+
+.mentor-action-buttons button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .mentor-request-actions {
+    align-items: flex-start;
+  }
+}

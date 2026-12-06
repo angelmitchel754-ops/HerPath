@@ -1,0 +1,95 @@
+.mentorship-page {
+  min-height: 70vh;
+  color: #26332e;
+}
+
+.mentorship-hero {
+  padding: 72px 8%;
+  text-align: center;
+  background: #f1f7f2;
+}
+
+.mentorship-hero h1 {
+  max-width: 750px;
+  margin: 0 auto 16px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.mentorship-hero > p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #65716a;
+  line-height: 1.7;
+}
+
+.mentorship-content {
+  padding: 56px 8%;
+}
+
+.mentorship-content h2 {
+  margin-bottom: 28px;
+  font-size: 1.8rem;
+}
+
+.mentorship-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mentor-card {
+  padding: 28px;
+  border: 1px solid #e1e9e3;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(31, 61, 43, 0.06);
+}
+
+.mentor-area {
+  color: #387653;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mentor-card h3 {
+  margin: 14px 0 10px;
+  font-size: 1.3rem;
+}
+
+.mentor-card p {
+  color: #65716a;
+  line-height: 1.6;
+}
+
+.mentor-button {
+  margin-top: 12px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #387653;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mentor-button:hover {
+  background: #2c6042;
+}
+
+.mentorship-note {
+  margin-top: 28px;
+  color: #65716a;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  .mentorship-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mentorship-hero,
+  .mentorship-content {
+    padding: 44px 6%;
+  }
+}
