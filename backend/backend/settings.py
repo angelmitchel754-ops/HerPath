@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-0p6(1xkyuy!daudyxnfgm67n_i&s%5_ctq%k_6$=e%ve9_lf)5
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "herpath-5an1.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
@@ -139,3 +143,14 @@ REST_FRAMEWORK = {
     )
 }
 CORS_ALLOW_ALL_ORIGINS = True
+
+# React frontend build directory
+REACT_BUILD_DIR = BASE_DIR.parent / "my-react-app" / "dist"
+
+# React static files
+STATICFILES_DIRS = [ 
+    REACT_BUILD_DIR, 
+]
+
+# Static files collection
+STATIC_ROOT = BASE_DIR / "staticfiles"
