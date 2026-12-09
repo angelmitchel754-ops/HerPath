@@ -26,7 +26,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-logo">
-        <img src="/herpath.png" alt="" className="navbar-logo-img" />
+        <img src="/assets/herpath.png" alt="" className="navbar-logo-img" />
         HerPath
       </Link>
 
