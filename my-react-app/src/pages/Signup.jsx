@@ -70,6 +70,7 @@ function Signup() {
 
       localStorage.setItem("access", data.tokens.access);
       localStorage.setItem("refresh", data.tokens.refresh);
+      localStorage.setItem("account_type", "user");
 
       const destination =
         location.state?.from?.pathname || "/dashboard";
