@@ -8,6 +8,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -26,8 +27,10 @@ function Login() {
       return;
     }
 
+    setLoading(true);
+
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/login/", {
+      const res = await fetch("/api/login/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -41,22 +44,26 @@ function Login() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Login failed. Try again.");
-        return;
+        throw new Error(
+          data.error || data.detail || "Login failed. Try again."
+        );
       }
 
-      // Check the account type
+      if (!data.tokens?.access || !data.tokens?.refresh) {
+        throw new Error("Login response is missing authentication tokens.");
+      }
+
+      // Check the account type.
       if (data.account_type === "mentor") {
 
-        // Prevent unapproved mentors from accessing the dashboard
+        // Prevent unapproved mentors from accessing the dashboard.
         if (!data.mentor_approved) {
-          setError("Your mentor account is awaiting approval. Please contact the administrator.");
-
-          return;
+          throw new Error(
+            "Your mentor account is awaiting approval. Please contact the administrator."
+          );
         }
 
         localStorage.setItem("account_type", "mentor");
-
         localStorage.setItem("access", data.tokens.access);
         localStorage.setItem("refresh", data.tokens.refresh);
 
@@ -65,17 +72,21 @@ function Login() {
       } else {
 
         localStorage.setItem("account_type", "user");
-
         localStorage.setItem("access", data.tokens.access);
         localStorage.setItem("refresh", data.tokens.refresh);
 
-        const destination = location.state?.from?.pathname || "/dashboard";
+        const destination =
+          location.state?.from?.pathname || "/dashboard";
 
         navigate(destination, { replace: true });
-      }  
+      }
 
     } catch (err) {
-      setError("Could not connect to server. Is Django running?");
+      setError(
+        err.message || "Could not connect to the server. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -135,14 +146,17 @@ function Login() {
             </p>
           )}
 
-          <button type="submit">Log in</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Logging in..." : "Log in"}
+          </button>
         </form>
 
         <p className="login-signup">
-          Don’t have an account?{""}
-          <Link 
-          to="/signup"
-          state={{ from: location.state?.from }}>
+          Don’t have an account?{" "}
+          <Link
+            to="/signup"
+            state={{ from: location.state?.from }}
+          >
             Sign up
           </Link>
         </p>

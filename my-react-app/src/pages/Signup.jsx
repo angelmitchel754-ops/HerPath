@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-
 import "./Signup.css";
 
 function Signup() {
@@ -38,20 +37,17 @@ function Signup() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/register/",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            full_name: name.trim(),
-            email: email.trim(),
-            password: password,
-          }),
-        }
-      );
+      const response = await fetch("/api/register/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          full_name: name.trim(),
+          email: email.trim(),
+          password: password,
+        }),
+      });
 
       const data = await response.json();
 
@@ -66,18 +62,15 @@ function Signup() {
         throw new Error(errorMessage);
       }
 
-      // Check that Django returned the expected tokens.
       if (!data.tokens?.access || !data.tokens?.refresh) {
         throw new Error(
           "Account created, but authentication could not be completed. Please log in."
         );
       }
 
-      // Save the authentication tokens.
       localStorage.setItem("access", data.tokens.access);
       localStorage.setItem("refresh", data.tokens.refresh);
 
-      // Return to the page the user originally wanted.
       const destination =
         location.state?.from?.pathname || "/dashboard";
 
@@ -86,7 +79,7 @@ function Signup() {
     } catch (error) {
       setError(
         error.message ||
-          "Unable to connect to the server. Please try again."
+        "Unable to connect to the server. Please try again."
       );
     } finally {
       setLoading(false);
@@ -113,7 +106,7 @@ function Signup() {
             placeholder="Enter your full name"
             autoComplete="name"
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            onChange={(e) => setName(e.target.value)}
             required
           />
 
@@ -125,7 +118,7 @@ function Signup() {
             placeholder="Enter your email"
             autoComplete="email"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
 
@@ -138,7 +131,7 @@ function Signup() {
             autoComplete="new-password"
             minLength={8}
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(e) => setPassword(e.target.value)}
             required
           />
 
@@ -161,9 +154,7 @@ function Signup() {
             autoComplete="new-password"
             minLength={8}
             value={confirmPassword}
-            onChange={(event) =>
-              setConfirmPassword(event.target.value)
-            }
+            onChange={(e) => setConfirmPassword(e.target.value)}
             required
           />
 
@@ -174,9 +165,7 @@ function Signup() {
               setShowConfirmPassword(!showConfirmPassword)
             }
           >
-            {showConfirmPassword
-              ? "Hide password"
-              : "Show password"}
+            {showConfirmPassword ? "Hide password" : "Show password"}
           </button>
 
           {error && (
