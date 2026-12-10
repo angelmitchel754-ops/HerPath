@@ -12,7 +12,7 @@ function Applications() {
   useEffect(() => {
     async function fetchApplications() {
       try {
-        const res = await fetch("http://localhost:8000/api/applications/");
+        const res = await fetch("/api/applications/");
         if (!res.ok) throw new Error("Failed to load applications");
         const data = await res.json();
         // Django returns array directly, or { results: [...] } if paginated

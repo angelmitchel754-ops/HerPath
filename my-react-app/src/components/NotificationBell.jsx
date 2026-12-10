@@ -25,23 +25,20 @@ function NotificationBell() {
       setError("");
 
       try {
-        const res = await fetch(
-          "http://127.0.0.1:8000/api/notifications/",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const res = await fetch("/api/notifications/", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
         if (!res.ok) {
           throw new Error("Could not load notifications.");
         }
 
         const data = await res.json();
-        setNotifications(data);
+        setNotifications(Array.isArray(data) ? data : data.results || []);
       } catch (err) {
-        console.error(err);
+        console.error("Notification loading error:", err);
         setError("Could not load notifications.");
       } finally {
         setIsLoading(false);
@@ -90,7 +87,7 @@ function NotificationBell() {
 
     try {
       const res = await fetch(
-        `http://127.0.0.1:8000/api/notifications/${notificationId}/read/`,
+        `/api/notifications/${notificationId}/read/`,
         {
           method: "POST",
           headers: {
@@ -137,7 +134,7 @@ function NotificationBell() {
 
     try {
       const res = await fetch(
-        "http://127.0.0.1:8000/api/notifications/mark-all-read/",
+        "/api/notifications/mark-all-read/",
         {
           method: "POST",
           headers: {
@@ -192,7 +189,6 @@ function NotificationBell() {
         <div className="notification-dropdown">
           <div className="notification-dropdown-header">
             <h3>Notifications</h3>
-
             <span>{unreadCount} unread</span>
           </div>
 
@@ -203,7 +199,9 @@ function NotificationBell() {
               onClick={markAllAsRead}
               disabled={markingAll}
             >
-              {markingAll ? "Marking all as read..." : "✓ Mark all as read"}
+              {markingAll
+                ? "Marking all as read..."
+                : "✓ Mark all as read"}
             </button>
           )}
 

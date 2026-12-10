@@ -28,7 +28,7 @@ function Settings() {
       return;
     }
 
-    fetch("http://localhost:8000/api/me/", {
+    fetch("/api/me/", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -85,7 +85,7 @@ function Settings() {
 
     try {
       const response = await fetch(
-        "http://localhost:8000/api/profile/update/",
+        "/api/profile/update/",
         {
           method: "PATCH",
           headers: {

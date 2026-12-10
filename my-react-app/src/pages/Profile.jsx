@@ -9,7 +9,7 @@ function Profile() {
     const token = localStorage.getItem("access");
     if (!token) return;
 
-    fetch("http://localhost:8000/api/me/", {
+    fetch("/api/me/", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

@@ -33,7 +33,7 @@ function RequestMentorship() {
       setIsSubmitting(true);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/mentorship-request/",
+        fetch("/api/mentorship-request/",
         {
           method: "POST",
           headers: {
@@ -45,7 +45,7 @@ function RequestMentorship() {
             topic: topic.trim(),
           }),
         }
-      );
+      ));
 
       const responseText = await response.text();
 

@@ -48,62 +48,37 @@ function App() {
 
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route
-            path="/forgot-password"
-            element={<ForgotPassword />}
-          />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
 
-          <Route
-            path="/career-guidance"
-            element={<CareerGuidance />}
-          />
+          <Route path="/career-guidance" element={<CareerGuidance />} />
           <Route path="/help" element={<HelpFAQ />} />
-          <Route
-            path="/privacy-policy"
-            element={<PrivacyPolicy />}
-          />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfUse />} />
 
           {/* Public detail pages */}
-          <Route
-            path="/mentor-details/:id"
-            element={<MentorDetails />}
-          />
-          <Route
-            path="/opportunity-details/:id"
-            element={<OpportunityDetails />}
-          />
-          <Route
-            path="/resource-details/:id"
-            element={<ResourceDetails />}
-          />
+          <Route path="/mentor-details/:id" element={<MentorDetails />} />
+          <Route path="/opportunity-details/:id" element={<OpportunityDetails />} />
+          <Route path="/resource-details/:id" element={<ResourceDetails />} />
 
-          {/* Protected pages */}
-          <Route element={<ProtectedRoute />}>
           {/* Student protected pages */}
-<Route element={<ProtectedRoute allowedRole="user" />}>
-  <Route path="/dashboard" element={<Dashboard />} />
-  <Route path="/profile" element={<Profile />} />
-  <Route path="/settings" element={<Settings />} />
-
-  <Route path="/saved-opportunities" element={<SavedOpportunities />} />
-  <Route path="/applications" element={<Applications />} />
-  <Route path="/notifications" element={<Notifications />} />
-  <Route path="/learning-progress" element={<LearningProgress />} />
-
-  <Route path="/application-form" element={<ApplicationForm />} />
-  <Route path="/request-mentorship" element={<RequestMentorship />} />
-  <Route path="/mentorship-confirmation" element={<MentorshipConfirmation />} />
-</Route>
-
-{/* Mentor protected pages */}
-<Route element={<ProtectedRoute allowedRole="mentor" />}>
-  <Route
-    path="/mentor-dashboard"
-    element={<MentorDashboard />}
-  />
-</Route>
+          <Route element={<ProtectedRoute allowedRole="user" />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/saved-opportunities" element={<SavedOpportunities />} />
+            <Route path="/applications" element={<Applications />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/learning-progress" element={<LearningProgress />} />
+            <Route path="/application-form" element={<ApplicationForm />} />
+            <Route path="/request-mentorship" element={<RequestMentorship />} />
+            <Route path="/mentorship-confirmation" element={<MentorshipConfirmation />} />
           </Route>
+
+          {/* Mentor protected pages */}
+          <Route element={<ProtectedRoute allowedRole="mentor" />}>
+            <Route path="/mentor-dashboard" element={<MentorDashboard />} />
+          </Route>
+
         </Routes>
       </Layout>
     </BrowserRouter>
