@@ -15,7 +15,7 @@ function MentorDashboard() {
         const token = localStorage.getItem("access");
 
         const response = await fetch(
-          fetch("/api/mentor/dashboard/",
+          "/api/mentor/dashboard/",
           {
             method: "GET",
             headers: {
@@ -23,7 +23,7 @@ function MentorDashboard() {
               "Content-Type": "application/json",
             },
           }
-        ));
+        );
 
         const data = await response.json();
 
@@ -64,7 +64,7 @@ function MentorDashboard() {
     try {
       const token = localStorage.getItem("access");
       const response = await fetch(
-        fetch(`/api/mentor/requests/${requestId}/`,
+        `/api/mentor/requests/${requestId}/`,
         {
           method: "POST",
           headers: {
@@ -73,7 +73,7 @@ function MentorDashboard() {
           },
           body: JSON.stringify({ action }),
         }
-      ));
+      );
       const data = await response.json();
 
       if (!response.ok) {
