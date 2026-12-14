@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import "./SessionsList.css";
 
 export default function SessionsList({ isMentor }) {
   const [sessions, setSessions] = useState([])

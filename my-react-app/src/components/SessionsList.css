@@ -1,0 +1,191 @@
+/* ============ SESSION SCHEDULE - HerPath ============ */
+
+.sessions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sessions-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #faf5ff;
+  border: 1.5px dashed #d8b4fe;
+  border-radius: 12px;
+  color: #6b7280;
+}
+
+.sessions-empty p {
+  font-size: 0.95rem;
+}
+
+.session-card {
+  background: #fff;
+  border: 1px solid #e9d5ff;
+  border-left: 5px solid #9333ea;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(147, 51, 234, 0.06);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.session-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.12);
+}
+
+.session-card.completed {
+  border-left-color: #22c55e;
+  opacity: 0.85;
+}
+
+.session-card.cancelled {
+  border-left-color: #ef4444;
+  opacity: 0.7;
+}
+
+.session-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.35rem;
+}
+
+.session-info p {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin: 0.15rem 0;
+  line-height: 1.4;
+}
+
+.session-info strong {
+  color: #374151;
+}
+
+.session-status {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+  margin-top: 0.5rem;
+}
+
+.session-status.proposed {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.session-status.accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.session-status.completed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.session-status.cancelled,
+.session-status.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.session-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 160px;
+}
+
+.session-actions button,
+.session-actions a {
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.session-actions button:hover,
+.session-actions a:hover {
+  opacity: 0.85;
+}
+
+.btn-accept {
+  background: #16a34a;
+  color: #fff;
+}
+
+.btn-suggest {
+  background: #fff;
+  color: #9333ea;
+  border: 1.5px solid #9333ea !important;
+}
+
+.btn-join {
+  background: #9333ea;
+  color: #fff;
+}
+
+.btn-calendar {
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db !important;
+}
+
+.btn-complete {
+  background: #111827;
+  color: #fff;
+}
+
+.btn-cancel {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca !important;
+}
+
+/* Suggest form */
+.suggest-form {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #faf5ff;
+  padding: 0.85rem;
+  border-radius: 10px;
+}
+
+.suggest-form input {
+  padding: 0.55rem;
+  border: 1px solid #d8b4fe;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.suggest-form button {
+  background: #9333ea;
+  color: #fff;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .session-card {
+    flex-direction: column;
+  }
+  .session-actions {
+    width: 100%;
+    min-width: 0;
+  }
+}
