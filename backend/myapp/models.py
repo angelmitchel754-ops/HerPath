@@ -342,3 +342,25 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.email}"
+
+class MentorshipSession(models.Model):
+    STATUS_CHOICES = [
+        ('proposed', 'Proposed'),
+        ('confirmed', 'Confirmed'),
+        ('completed', 'Completed'),
+        ('cancelled', 'Cancelled'),
+    ]
+    mentorship = models.ForeignKey(MentorshipRequest, on_delete=models.CASCADE, related_name='sessions')
+    title = models.CharField(max_length=200, default="Mentorship Session")
+    agenda = models.TextField(blank=True)
+    date = models.DateField()
+    time = models.TimeField()
+    duration_minutes = models.IntegerField(default=60)
+    meeting_link = models.URLField(blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='proposed')
+    mentor_notes = models.TextField(blank=True)
+    mentee_notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.title} - {self.date} {self.time} ({self.status})"        

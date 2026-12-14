@@ -17,8 +17,8 @@ from rest_framework.permissions import BasePermission
 
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import RegisterSerializer, ProfileUpdateSerializer
-from .models import Application, Opportunity, User, ContactMessage, Notification, MentorshipRequest, Mentor
+from .serializers import RegisterSerializer, ProfileUpdateSerializer, MentorshipSessionSerializer
+from .models import Application, Opportunity, User, ContactMessage, Notification, MentorshipRequest, Mentor, MentorshipSession
 
 
 # --------------------------------------------------
@@ -532,3 +532,133 @@ def create_mentorship_request(request):
         },
         status=status.HTTP_201_CREATED
     )
+# --------------------------------------------------
+# MENTORSHIP SESSIONS - FIXED FOR YOUR MODELS
+# --------------------------------------------------
+import random, string
+from django.db.models import Q
+
+def generate_jitsi_link(title):
+    clean = "".join(c for c in title if c.isalnum()).lower()[:20]
+    rand = ''.join(random.choices(string.ascii_letters + string.digits, k=6))
+    return f"https://meet.jit.si/HerPath-{clean}-{rand}"
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def propose_session(request):
+    mentorship_id = request.data.get('mentorship_id')
+    try:
+        mentorship = MentorshipRequest.objects.get(id=mentorship_id)
+    except MentorshipRequest.DoesNotExist:
+        return Response({"error": "Request not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    # FIXED: mentorship.mentor is a Mentor object, .user is the User
+    if mentorship.mentor.user != request.user:
+        return Response({"error": "Only mentor can propose"}, status=status.HTTP_403_FORBIDDEN)
+    # FIXED: Your status is "Accepted" capital A
+    if mentorship.status != 'Accepted':
+        return Response({"error": "Mentorship must be Accepted first"}, status=status.HTTP_400_BAD_REQUEST)
+
+    title = request.data.get('title', 'Mentorship Session')
+    meeting_link = request.data.get('meeting_link')
+    if not meeting_link:
+        meeting_link = generate_jitsi_link(title)
+
+    session = MentorshipSession.objects.create(
+        mentorship=mentorship,
+        title=title,
+        agenda=request.data.get('agenda', ''),
+        date=request.data.get('date'),
+        time=request.data.get('time'),
+        duration_minutes=request.data.get('duration_minutes', 60),
+        meeting_link=meeting_link,
+        status='proposed'
+    )
+
+    # Also notify mentee
+    Notification.objects.create(
+        user=mentorship.user,
+        title="New Session Proposed",
+        message=f"{request.user.full_name} proposed a session: {title} on {session.date} at {session.time}."
+    )
+
+    return Response(MentorshipSessionSerializer(session).data, status=status.HTTP_201_CREATED)
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def respond_to_session(request, session_id):
+    try:
+        session = MentorshipSession.objects.get(id=session_id)
+    except MentorshipSession.DoesNotExist:
+        return Response({"error": "Session not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    # FIXED: mentee is mentorship.user, not mentorship.mentee
+    if session.mentorship.user != request.user:
+        return Response({"error": "Only mentee can respond"}, status=status.HTTP_403_FORBIDDEN)
+
+    action = request.data.get('action')
+
+    if action == 'confirm':
+        session.status = 'confirmed'
+        session.save()
+        # Sync to old scheduled_for field so it shows in MentorDashboard
+        from datetime import datetime as dt
+        try:
+            session.mentorship.scheduled_for = dt.combine(session.date, session.time)
+            session.mentorship.save()
+        except:
+            pass
+        Notification.objects.create(
+            user=session.mentorship.mentor.user,
+            title="Session Confirmed",
+            message=f"{request.user.full_name} confirmed session: {session.title}."
+        )
+    elif action == 'decline':
+        session.status = 'cancelled'
+        session.save()
+    elif action == 'suggest':
+        session.status = 'cancelled'
+        session.save()
+        new_session = MentorshipSession.objects.create(
+            mentorship=session.mentorship,
+            title=session.title,
+            agenda=f"Mentee suggested new time.\nOriginal: {session.agenda}",
+            date=request.data.get('suggested_date'),
+            time=request.data.get('suggested_time'),
+            duration_minutes=session.duration_minutes,
+            meeting_link=session.meeting_link,
+            status='proposed'
+        )
+        return Response(MentorshipSessionSerializer(new_session).data, status=status.HTTP_201_CREATED)
+
+    return Response(MentorshipSessionSerializer(session).data)
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def my_sessions(request):
+    user = request.user
+    # FIXED: mentor is Mentor object, so filter by mentor__user
+    sessions = MentorshipSession.objects.filter(
+        Q(mentorship__mentor__user=user) | Q(mentorship__user=user)
+    ).order_by('date', 'time')
+    return Response(MentorshipSessionSerializer(sessions, many=True).data)
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def complete_session(request, session_id):
+    try:
+        session = MentorshipSession.objects.get(id=session_id)
+    except MentorshipSession.DoesNotExist:
+        return Response({"error": "Session not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    # FIXED: check both real Users
+    if request.user not in [session.mentorship.mentor.user, session.mentorship.user]:
+        return Response({"error": "Not allowed"}, status=status.HTTP_403_FORBIDDEN)
+
+    session.status = 'completed'
+    if request.user == session.mentorship.mentor.user:
+        session.mentor_notes = request.data.get('notes', '')
+    else:
+        session.mentee_notes = request.data.get('notes', '')
+    session.save()
+    return Response(MentorshipSessionSerializer(session).data)
