@@ -1,74 +1,137 @@
-import { useState } from 'react'
+import { useState } from "react";
 import "./PlanSessionModal.css";
 
-export default function PlanSessionModal({ mentorshipId, menteeName, onClose, onCreated }) {
-  const [form, setForm] = useState({
-    title: 'Mentorship Session',
-    agenda: '',
-    date: '',
-    time: '16:00',
-    duration_minutes: 60,
-    meeting_link: '' // leave empty = auto Jitsi
-  })
-  const [saving, setSaving] = useState(false)
+function PlanSessionModal({ mentorshipId, menteeName, onClose, onCreated }) {
+  const [title, setTitle] = useState("Mentorship Session");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("16:00");
+  const [duration, setDuration] = useState(60);
+  const [agenda, setAgenda] = useState("");
+  const [meetingLink, setMeetingLink] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const submit = async () => {
-    if (!form.date) {
-      alert("Please pick a date first 📅")
-      return
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    if (!date) {
+      setError("Please pick a date.");
+      return;
     }
-    setSaving(true)
+    setLoading(true);
     try {
-      const token = localStorage.getItem('access')
-      const res = await fetch('/api/mentor/sessions/propose/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ mentorship_id: mentorshipId, ...form })
-      })
-      const data = await res.json()
-      if (res.ok) {
-        alert('Session proposed! Mentee will confirm. ✅')
-        onCreated(data)
-        onClose()
-      } else {
-        alert(data.error || 'Failed to propose session')
+      const token = localStorage.getItem("access");
+      // Combine date + time into ISO
+      const scheduledFor = new Date(`${date}T${time}`).toISOString();
+
+      const response = await fetch("/api/mentor/sessions/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          mentorship: mentorshipId,
+          title,
+          scheduled_for: scheduledFor,
+          duration_minutes: Number(duration),
+          agenda,
+          meeting_link: meetingLink,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || data.error || "Could not create session.");
       }
+      onCreated();
+      onClose();
     } catch (err) {
-      alert("Could not connect to server")
+      setError(err.message);
     } finally {
-      setSaving(false)
+      setLoading(false);
     }
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-        <h2 className="text-xl font-bold">📅 Plan Session with {menteeName}</h2>
-        <p className="text-sm text-gray-500 mb-4">Mentee will confirm or suggest another time.</p>
+    <div className="plan-modal-overlay" onClick={onClose}>
+      <div className="plan-modal" onClick={(e) => e.stopPropagation()}>
+        <h2>📅 Plan Session with {menteeName}</h2>
+        <p className="plan-modal-subtitle">
+          Mentee will confirm or suggest another time.
+        </p>
 
-        <input className="w-full border rounded-lg p-2 mb-2" placeholder="Session Title e.g. CV Review" value={form.title} onChange={e => setForm({...form, title: e.target.value})} />
-        <textarea className="w-full border rounded-lg p-2 mb-2" placeholder="Agenda: What will you talk about?" value={form.agenda} onChange={e => setForm({...form, agenda: e.target.value})} />
+        <form onSubmit={handleSubmit}>
+          <label>Session Title</label>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Mentorship Session"
+          />
 
-        <div className="flex gap-2 mb-2">
-          <input type="date" className="flex-1 border rounded-lg p-2" value={form.date} onChange={e => setForm({...form, date: e.target.value})} />
-          <input type="time" className="flex-1 border rounded-lg p-2" value={form.time} onChange={e => setForm({...form, time: e.target.value})} />
-        </div>
+          <label>Agenda: What will you talk about?</label>
+          <textarea
+            value={agenda}
+            onChange={(e) => setAgenda(e.target.value)}
+            placeholder="e.g. Review CV, discuss full-stack roadmap..."
+          />
 
-        <select className="w-full border rounded-lg p-2 mb-2" value={form.duration_minutes} onChange={e => setForm({...form, duration_minutes: e.target.value})}>
-          <option value={30}>30 minutes</option>
-          <option value={60}>60 minutes</option>
-          <option value={90}>90 minutes</option>
-        </select>
+          <div className="plan-modal-row">
+            <div>
+              <label>Date</label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                required
+              />
+            </div>
+            <div>
+              <label>Start Time</label>
+              <input
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                required
+              />
+            </div>
+          </div>
 
-        <input className="w-full border rounded-lg p-2 mb-4" placeholder="Google Meet / Zoom link (optional - auto Jitsi if empty)" value={form.meeting_link} onChange={e => setForm({...form, meeting_link: e.target.value})} />
+          <div className="plan-modal-row">
+            <div>
+              <label>Duration</label>
+              <select
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
+              >
+                <option value={30}>30 minutes</option>
+                <option value={60}>60 minutes</option>
+                <option value={90}>90 minutes</option>
+              </select>
+            </div>
+            <div>
+              <label>Meeting Link (optional)</label>
+              <input
+                value={meetingLink}
+                onChange={(e) => setMeetingLink(e.target.value)}
+                placeholder="Google Meet / Zoom link - leave blank for auto Jitsi"
+              />
+            </div>
+          </div>
 
-        <div className="flex gap-2">
-          <button onClick={onClose} className="flex-1 bg-gray-200 rounded-lg py-2">Cancel</button>
-          <button onClick={submit} disabled={saving} className="flex-1 bg-purple-600 text-white rounded-lg py-2 font-bold disabled:opacity-50">
-            {saving ? "Proposing..." : "Propose Session"}
-          </button>
-        </div>
+          {error && <div className="plan-modal-error">{error}</div>}
+
+          <div className="plan-modal-actions">
+            <button type="button" className="btn-plan-cancel" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" className="btn-plan-submit" disabled={loading}>
+              {loading ? "Creating..." : "Propose Session"}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
-  )
+  );
 }
+
+export default PlanSessionModal;
