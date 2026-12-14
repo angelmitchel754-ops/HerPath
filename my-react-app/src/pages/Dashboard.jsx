@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Dashboard.css";
+import SessionsList from "../components/SessionsList";
 
 const dashboardLinks = [
   {
@@ -34,6 +35,15 @@ function Dashboard() {
       </header>
 
       <div className="dashboard-content">
+        {/* NEW - MENTEE SESSIONS */}
+        <div style={{ marginBottom: "2rem", background: "#fff", padding: "1.5rem", borderRadius: "12px" }}>
+          <h2>Your Upcoming Sessions 📅</h2>
+          <p style={{ color: "#666", fontSize: "0.9rem", marginBottom: "1rem" }}>
+            Sessions proposed by your mentors. Accept or suggest another time.
+          </p>
+          <SessionsList isMentor={false} />
+        </div>
+
         <h2>Quick access</h2>
 
         <div className="dashboard-grid">
