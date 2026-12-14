@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import "./PlanSessionModal.css";
 
 export default function PlanSessionModal({ mentorshipId, menteeName, onClose, onCreated }) {
   const [form, setForm] = useState({
